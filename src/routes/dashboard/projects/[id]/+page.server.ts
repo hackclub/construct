@@ -19,7 +19,7 @@ import {
 } from '$lib/defs';
 import { S3 } from '$lib/server/s3';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { getIdFromLapseUrl, getLapse, type Lapse } from '$lib/lapse';
 
 export async function load({ params, locals }) {

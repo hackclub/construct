@@ -1,22 +1,8 @@
-import express from 'express';
-import { handler } from './build/handler.js';
-// import { CronJob } from 'cron';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
 
-// new CronJob(
-// 	'* * * * * *', // cronTime
-// 	function () {
-// 		console.log('You will see this message every second');
-// 	}, // onTick
-// 	null, // onComplete
-// 	true, // start
-// 	'Europe/London' // timeZone
-// );
+const db = drizzle(process.env.DATABASE_URL);
+await migrate(db, { migrationsFolder: './drizzle' });
+await db.$client.end();
 
-const app = express();
-
-app.use(handler);
-
-const port = process.env.PORT ?? 3000;
-app.listen(port, () => {
-	console.log(`Listening on ${port}`);
-});
+await import('./build/index.js');

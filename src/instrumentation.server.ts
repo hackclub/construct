@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/public';
 import * as Sentry from '@sentry/sveltekit';
 
 Sentry.init({
@@ -12,9 +12,6 @@ Sentry.init({
 	tracesSampleRate: 1.0,
 
 	environment: env.PUBLIC_ENV ?? 'dev',
-
-	// Enable logs to be sent to Sentry
-	enableLogs: true
 
 	// uncomment the line below to enable Spotlight (https://spotlightjs.com)
 	// spotlight: import.meta.env.DEV,

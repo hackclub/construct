@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { redirect } from '@sveltejs/kit';
 // import crypto from 'crypto';
 
@@ -16,5 +16,5 @@ export function GET({ url }) {
 	redirectURL.searchParams.set('scope', scopes);
 	// redirectURL.searchParams.set('state', state);
 
-	return redirect(302, redirectURL);
+	return redirect(302, redirectURL, { external: true });
 }

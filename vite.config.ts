@@ -1,20 +1,24 @@
-import { sentrySvelteKit } from '@sentry/sveltekit';
+import { sentrySvelteKit } from '@sentry/sveltekit/vite';
 import tailwindcss from '@tailwindcss/vite';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
 		sentrySvelteKit({
 			adapter: 'node',
-			sourceMapsUploadOptions: {
-				org: 'hack-club',
-				project: 'construct',
-				authToken: process.env.SENTRY_AUTH_TOKEN
-			}
+			org: 'hack-club',
+			project: 'construct',
+			authToken: process.env.SENTRY_AUTH_TOKEN
 		}),
 		tailwindcss(),
-		sveltekit()
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter(),
+			alias: { $lib: 'src/lib' }
+		})
 	],
 	ssr: {
 		// leave pg to be required at runtime by Node
@@ -23,7 +27,7 @@ export default defineConfig({
 	build: {
 		rollupOptions: {
 			// also treat any pg/* imports as external during rollup
-			external: (id) => typeof id === 'string' && /^pg(\/|$)/.test(id)
+			external: [/^pg(\/|$)/]
 		}
 	},
 	server: {

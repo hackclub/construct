@@ -5,7 +5,7 @@ import { eq, and, asc, sql, desc } from 'drizzle-orm';
 import type { Actions } from './$types';
 import { sendSlackDM } from '$lib/server/slack.js';
 import { airtableBase } from '$lib/server/airtable';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { decrypt } from '$lib/server/encryption';
 import { getUserData } from '$lib/server/idvUserData';
 import { getReviewHistory } from '../../getReviewHistory.server';

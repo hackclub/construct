@@ -1,5 +1,5 @@
 import { redirect, error } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { db } from '$lib/server/db/index.js';
 import { user } from '$lib/server/db/schema.js';
 import { eq } from 'drizzle-orm';
@@ -153,7 +153,7 @@ export async function GET(event) {
 		// });
 	} else if (hackatimeTrust === 'red') {
 		// Prevent login
-		return redirect(302, 'https://fraud.land');
+		return redirect(302, 'https://fraud.land', { external: true });
 	}
 
 	// Create user if doesn't exist
@@ -161,7 +161,7 @@ export async function GET(event) {
 
 	if (databaseUser?.trust === 'red') {
 		// Prevent login
-		return redirect(302, 'https://fraud.land');
+		return redirect(302, 'https://fraud.land', { external: true });
 	}
 
 	if (!['blue', 'green', 'yellow', 'red'].includes(hackatimeTrust)) {

@@ -14,7 +14,8 @@
 	let { data } = $props();
 
 	import * as THREE from 'three';
-	import { ThreeMFLoader, OrbitControls } from 'three/examples/jsm/Addons.js';
+	import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
+	import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 	import { onMount } from 'svelte';
 	import Head from '$lib/components/Head.svelte';
 	import Spinny3DPreview from '$lib/components/Spinny3DPreview.svelte';
