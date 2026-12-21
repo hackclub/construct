@@ -132,22 +132,8 @@ export const actions = {
 			return error(400);
 		}
 
-		await db.insert(t1Review).values({
-			projectId: id,
-			userId: locals.user.id,
-			action,
-			notes,
-			feedback
-		});
-
-		if (queriedProject.status === 'submitted' && action !== 'add_comment') {
-			// Clay payout for reviewer
-			await db
-				.update(user)
-				.set({
-					clay: locals.user.clay + T1_PAYOUT_CLAY
-				})
-				.where(eq(user.id, locals.user.id));
+		if (queriedProject.userId === locals.user.id) {
+			return error(403, { message: "you can't review your own project" });
 		}
 
 		let status: typeof project.status._.data | undefined = undefined;
@@ -172,6 +158,36 @@ export const actions = {
 				break;
 		}
 
+		if (status) {
+			const moved = await db
+				.update(project)
+				.set({ status })
+				.where(and(eq(project.id, id), eq(project.status, 'submitted')))
+				.returning({ id: project.id });
+
+			if (!moved.length) {
+				return error(409, { message: 'project is not awaiting review' });
+			}
+		}
+
+		await db.insert(t1Review).values({
+			projectId: id,
+			userId: locals.user.id,
+			action,
+			notes,
+			feedback
+		});
+
+		if (status) {
+			// Clay payout for reviewer
+			await db
+				.update(user)
+				.set({
+					clay: sql`${user.clay} + ${T1_PAYOUT_CLAY}`
+				})
+				.where(eq(user.id, locals.user.id));
+		}
+
 		const [projectUser] = await db
 			.select({
 				slackId: user.slackId
@@ -180,13 +196,6 @@ export const actions = {
 			.where(eq(user.id, queriedProject.userId));
 
 		if (projectUser && status) {
-			await db
-				.update(project)
-				.set({
-					status
-				})
-				.where(eq(project.id, id));
-
 			const feedbackText = feedback
 				? `\n\nHere's what they said about your project:\n${feedback}`
 				: '';

@@ -18,9 +18,15 @@ export async function GET(event) {
 	const url = event.url;
 	const code = url.searchParams.get('code');
 
-	// !urlState || !code
+	const state = event.cookies.get('oauth_state');
+	event.cookies.delete('oauth_state', { path: '/auth' });
+
 	if (!code) {
 		return error(400, { message: 'no oauth code, hmm what happened here' });
+	}
+
+	if (!state || url.searchParams.get('state') !== state) {
+		return error(400, { message: 'login expired, try again' });
 	}
 
 	// Get token

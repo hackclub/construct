@@ -4,7 +4,7 @@ import { decrypt } from '$lib/server/encryption';
 import { getUserData } from '$lib/server/idvUserData';
 import { calculateMarketPrice } from '$lib/utils';
 import { error, redirect } from '@sveltejs/kit';
-import { eq, and } from 'drizzle-orm';
+import { eq, and, sql } from 'drizzle-orm';
 import type { Actions } from './$types';
 
 export async function load({ locals, params }) {
@@ -84,27 +84,32 @@ export const actions = {
 			throw error(400, { message: 'chosen address not found' });
 		}
 
-		// Check if user can afford
-		if (
-			itemWithPrice.computedPrice > locals.user.brick ||
-			itemWithPrice.minRequiredShopScore > locals.user.shopScore
-		) {
-			throw error(403, { message: "you can't afford this" });
-		}
+		await db.transaction(async (tx) => {
+			const [buyer] = await tx
+				.select({ brick: user.brick, shopScore: user.shopScore })
+				.from(user)
+				.where(eq(user.id, locals.user!.id))
+				.for('update');
 
-		await db
-			.update(user)
-			.set({
-				brick: locals.user.brick - itemWithPrice.computedPrice
-			})
-			.where(eq(user.id, locals.user.id));
+			if (
+				itemWithPrice.computedPrice > buyer.brick ||
+				itemWithPrice.minRequiredShopScore > buyer.shopScore
+			) {
+				throw error(403, { message: "you can't afford this" });
+			}
 
-		await db.insert(marketItemOrder).values({
-			userId: locals.user.id,
-			marketItemId: id,
-			addressId,
-			bricksPaid: itemWithPrice.computedPrice,
-			userNotes: notes
+			await tx
+				.update(user)
+				.set({ brick: sql`${user.brick} - ${itemWithPrice.computedPrice}` })
+				.where(eq(user.id, locals.user!.id));
+
+			await tx.insert(marketItemOrder).values({
+				userId: locals.user!.id,
+				marketItemId: id,
+				addressId,
+				bricksPaid: itemWithPrice.computedPrice,
+				userNotes: notes
+			});
 		});
 
 		// TODO: change this to orders page

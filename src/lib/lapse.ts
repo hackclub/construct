@@ -16,6 +16,7 @@ export type Lapse =
 				thumbnailUrl: string;
 				duration: number;
 				durationMins: number;
+				ownerSlackId: string | null;
 			};
 	  };
 
@@ -36,7 +37,8 @@ export async function getLapse(id: string): Promise<Lapse> {
 				playbackUrl: timelapse.playbackUrl!,
 				thumbnailUrl: timelapse.thumbnailUrl!,
 				duration: timelapse.duration!,
-				durationMins: Math.round(timelapse.duration! / 60.0)
+				durationMins: Math.round(timelapse.duration! / 60.0),
+				ownerSlackId: timelapse.owner?.slackId ?? null
 			}
 		};
 	} else {

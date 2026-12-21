@@ -117,6 +117,10 @@ export const actions = {
 
 		const printablesUrlObj = new URL(printablesUrlString.trim());
 
+		if (!['printables.com', 'www.printables.com'].includes(printablesUrlObj.hostname)) {
+			return error(400, { message: 'project link must be a printables.com model' });
+		}
+
 		const pathMatch = printablesUrlObj.pathname.match(/\/model\/(\d+)/);
 		const modelId = pathMatch ? pathMatch[1] : '';
 
