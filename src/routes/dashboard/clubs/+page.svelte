@@ -39,17 +39,13 @@
 	<div class="themed-box flex flex-col gap-3 p-4">
 		<div>
 			<h2 class="mb-1 text-xl font-bold">Link Your Club</h2>
-			<p>
-				Connect your Hack Club to track hours and collaborate with your team.
-			</p>
+			<p>Connect your Hack Club to track hours and collaborate with your team.</p>
 		</div>
 
 		<div class="flex flex-col gap-4 md:flex-row">
-			<div class="flex-1 rounded-lg border-3 border-primary-700 p-4 flex flex-col">
+			<div class="flex flex-1 flex-col rounded-lg border-3 border-primary-700 p-4">
 				<h3 class="mb-1 font-bold">Club Leaders</h3>
-				<p class="mb-2 text-sm">
-					If you're a club leader, we'll automatically find your club.
-				</p>
+				<p class="mb-2 text-sm">If you're a club leader, we'll automatically find your club.</p>
 				<div class="grow"></div>
 				<form
 					method="POST"
@@ -97,7 +93,7 @@
 					/>
 					<button
 						type="submit"
-						class="button md primary justify-center flex flex-col"
+						class="button md primary flex flex-col justify-center"
 						disabled={isJoining || !joinCode.trim()}
 					>
 						{isJoining ? 'Joining...' : 'Join'}

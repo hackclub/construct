@@ -286,7 +286,11 @@ export const actions = {
 			}
 		}
 
-		if (END_DATE <= new Date() && clubIdForShip === null && (queriedProject.status === 'building' || await lastIsClubsShip(id))) {
+		if (
+			END_DATE <= new Date() &&
+			clubIdForShip === null &&
+			(queriedProject.status === 'building' || (await lastIsClubsShip(id)))
+		) {
 			return error(400, { message: "can't submit individual project past end date" });
 		}
 

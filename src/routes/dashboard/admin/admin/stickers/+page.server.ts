@@ -77,6 +77,6 @@ export const actions = {
 		return {
 			fulfilled: true,
 			id
-		}
+		};
 	}
 } satisfies Actions;

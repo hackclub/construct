@@ -31,9 +31,9 @@
 >
 	<h2 class="text-xl font-bold">Checklist</h2>
 	<div class="flex flex-col gap-0.5">
-		<ChecklistItem completed={data.projectCount > 0}
-			><a href="/dashboard/projects/create" class="underline">Create</a> your first project</ChecklistItem
-		>
+		<ChecklistItem completed={data.projectCount > 0}>
+			<a href="/dashboard/projects/create" class="underline">Create</a> your first project
+		</ChecklistItem>
 		<ChecklistItem completed={data.devlogCount > 0}>Make your first journal entry</ChecklistItem>
 		<ChecklistItem completed={data.shipCount > 0}>Ship your project</ChecklistItem>
 	</div>
@@ -50,36 +50,46 @@
 			<a
 				href="https://cdn.hackclub.com/019ceec2-a0c1-765b-809a-1b690a8d20bf/image.png"
 				class="list-link"
-				target="_blank">CAD Design Tips for 3D Printing</a
-			> - Billie Ruben
+				target="_blank"
+			>
+				CAD Design Tips for 3D Printing
+			</a> - Billie Ruben
 		</li>
 		<li>
 			<a
 				href="https://wikifactory.com/+wikifactory/stories/ultimate-guide-how-to-design-for-3d-printing"
 				target="_blank"
-				class="list-link">How to Design for 3D Printing</a
-			> - Wikifactory
+				class="list-link"
+			>
+				How to Design for 3D Printing
+			</a> - Wikifactory
 		</li>
 		<li>
 			<a
 				href="https://hackaday.com/2025/05/11/learn-15-print-in-place-mechanisms-in-15-minutes/"
 				target="_blank"
-				class="list-link">Learn 15 Print-in-place Mechanisms in 15 Minutes</a
-			> - Slant 3D
+				class="list-link"
+			>
+				Learn 15 Print-in-place Mechanisms in 15 Minutes
+			</a> - Slant 3D
 		</li>
 		<li>
 			<a
 				href="https://docs.google.com/presentation/d/1eTMoxJVEN_aZ3dzpWHGpPoI9JpMuOC8nArqn6dbEGfo"
 				target="_blank"
-				class="list-link">Gear Ratios Presentation</a
+				class="list-link"
 			>
+				Gear Ratios Presentation
+			</a>
 		</li>
 		<li>
 			<a
 				href="https://user-cdn.hackclub-assets.com/019ceebd-bf7b-7220-8971-e2e7ea1a3ee2/image.png"
 				target="_blank"
-				class="list-link">Bed Leveling Guide</a
-			> - Billie Ruben
+				class="list-link"
+			>
+				Bed Leveling Guide
+			</a> - Billie Ruben
 		</li>
 	</ul>
 </div>

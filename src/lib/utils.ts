@@ -88,14 +88,18 @@ export function getProjectLinkType(
 	if (editorFileType === 'url' && editorUrl?.includes('autodesk360.com')) return 'fusion-link';
 	if (editorFileType === 'upload' && uploadedFileUrl?.endsWith('.f3d')) return 'fusion-file';
 	if (editorFileType === 'upload' && uploadedFileUrl?.endsWith('.f3z')) return 'fusion-file';
-	if (editorFileType === 'upload' && (uploadedFileUrl?.endsWith('.blend') || uploadedFileUrl?.endsWith('.blend1'))) return 'blender';
-	if (editorFileType === 'upload' && uploadedFileUrl?.toLowerCase().endsWith('.fcstd')) return 'freecad';
+	if (
+		editorFileType === 'upload' &&
+		(uploadedFileUrl?.endsWith('.blend') || uploadedFileUrl?.endsWith('.blend1'))
+	)
+		return 'blender';
+	if (editorFileType === 'upload' && uploadedFileUrl?.toLowerCase().endsWith('.fcstd'))
+		return 'freecad';
 	if (editorFileType === 'upload' && uploadedFileUrl?.endsWith('.slvs')) return 'solvespace';
 	return 'unknown';
 }
 
 export function arraysEqual(a: unknown[], b: unknown[]) {
-  if (a.length !== b.length) return false;
-  return a.every((value: unknown, index: number) => value === b[index]);
+	if (a.length !== b.length) return false;
+	return a.every((value: unknown, index: number) => value === b[index]);
 }
-

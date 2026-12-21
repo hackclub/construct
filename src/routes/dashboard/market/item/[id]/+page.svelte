@@ -46,17 +46,18 @@
 			}}
 		>
 			<label class="flex flex-col gap-1">
-				<span class="font-medium"
-					>Address <span class="font-medium opacity-60"
-						>(fetched from <a href="https://auth.hackclub.com" target="_blank" class="underline"
-							>auth.hackclub.com</a
-						>)</span
-					></span
-				>
+				<span class="font-medium">
+					Address <span class="font-medium opacity-60">
+						(fetched from <a href="https://auth.hackclub.com" target="_blank" class="underline">
+							auth.hackclub.com
+						</a>)
+					</span>
+				</span>
 				<select class="themed-input-on-box text-sm" name="address" required>
 					{#if data.userDataError}
-						<option disabled selected>Failed to fetch addresses, try logging out and back in</option
-						>
+						<option disabled selected>
+							Failed to fetch addresses, try logging out and back in
+						</option>
 					{:else if !data.addresses || !data.addresses?.length || data.addresses.length <= 0}
 						<option disabled selected>Go to auth.hackclub.com and add an address</option>
 					{:else}
@@ -69,8 +70,8 @@
 								return 0;
 							}
 						}) as address}
-							<option value={address.id}
-								>{address.line_1}, {address.line_2 ? address.line_2 + ', ' : ''}
+							<option value={address.id}>
+								{address.line_1}, {address.line_2 ? address.line_2 + ', ' : ''}
 								{address.city},
 								{address.state},
 								{address.country},
@@ -82,9 +83,9 @@
 			</label>
 
 			<label class="flex flex-col gap-1">
-				<span class="font-medium"
-					>Notes for fulfilment <span class="opacity-50">(optional)</span></span
-				>
+				<span class="font-medium">
+					Notes for fulfilment <span class="opacity-50">(optional)</span>
+				</span>
 				<textarea name="notes" class="themed-input-on-box"></textarea>
 			</label>
 

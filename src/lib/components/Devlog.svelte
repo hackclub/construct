@@ -22,14 +22,14 @@
 >
 	<p class="mb-0.5 text-sm opacity-90">
 		{#if user}
-			<a href={`/dashboard/users/${user.id}#devlog-${devlog.id}`} class="truncate underline"
-				>{user.name}</a
-			> ∙
+			<a href={`/dashboard/users/${user.id}#devlog-${devlog.id}`} class="truncate underline">
+				{user.name}
+			</a> ∙
 		{/if}
 		{#if projectName}
-			<a href={`/dashboard/projects/${projectId}#devlog-${devlog.id}`} class="truncate underline"
-				>{projectName}</a
-			> ∙
+			<a href={`/dashboard/projects/${projectId}#devlog-${devlog.id}`} class="truncate underline">
+				{projectName}
+			</a> ∙
 		{/if}
 		<abbr title={`${devlog.createdAt.toUTCString()}`}>
 			{relativeDate(devlog.createdAt)}
@@ -39,7 +39,7 @@
 			∙
 			<a
 				href={`https://lapse.hackclub.com/timelapse/${devlog.lapseId}`}
-				class="font-medium text-primary-400 hover:text-primary-500 transition-colors"
+				class="font-medium text-primary-400 transition-colors hover:text-primary-500"
 				target="_blank"
 			>
 				<Video size={18} class="inline" />

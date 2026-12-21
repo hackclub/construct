@@ -43,8 +43,10 @@
 						Slack ID: <a
 							class="underline"
 							href={`https://hackclub.slack.com/team/${data.orderData.user.slackId}`}
-							target="_blank">{data.orderData.user.slackId}</a
+							target="_blank"
 						>
+							{data.orderData.user.slackId}
+						</a>
 					</p>
 				{/if}
 			</div>
@@ -147,9 +149,9 @@
 			}}
 		>
 			<label class="flex flex-col gap-1">
-				<span class="font-medium"
-					>Notes <span class="opacity-50">(e.g., tracking number, shown to user)</span></span
-				>
+				<span class="font-medium">
+					Notes <span class="opacity-50">(e.g., tracking number, shown to user)</span>
+				</span>
 				<textarea name="notes" class="themed-input-on-box" value={data.orderData.order.notes || ''}
 				></textarea>
 			</label>

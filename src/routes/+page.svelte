@@ -393,8 +393,10 @@
 			<p>
 				Any reasonable CAD project is fine, get creative! However, you must use one of the <a
 					href="/approved-editors"
-					class="underline">approved editors</a
-				>.
+					class="underline"
+				>
+					approved editors
+				</a>.
 			</p>
 		</Accordion>
 		<Accordion text="What are the requirements to get a 3D printer?">

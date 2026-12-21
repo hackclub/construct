@@ -10,10 +10,7 @@
 <Head title={data.club.name} />
 
 <div class="flex h-full flex-col">
-	<a
-		href="/dashboard/admin/admin/clubs"
-		class="link mb-3 inline-flex items-center gap-1 text-sm"
-	>
+	<a href="/dashboard/admin/admin/clubs" class="link mb-3 inline-flex items-center gap-1 text-sm">
 		<ArrowLeft size={16} />
 		Back to clubs
 	</a>
@@ -64,10 +61,7 @@
 					class="h-10 w-10 shrink-0 rounded-full"
 				/>
 				<div class="min-w-0 flex-1">
-					<a
-						href="/dashboard/admin/admin/users/{member.id}"
-						class="link font-medium"
-					>
+					<a href="/dashboard/admin/admin/users/{member.id}" class="link font-medium">
 						{member.name}
 					</a>
 					<p class="text-sm opacity-60">

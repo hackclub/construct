@@ -251,8 +251,10 @@
 					<p class="mt-0.5 text-xs opacity-50">
 						Ships to your primary address on <a
 							href="https://auth.hackclub.com/addresses"
-							class="underline transition-colors hover:text-amber-500">Hack Club Auth</a
+							class="underline transition-colors hover:text-amber-500"
 						>
+							Hack Club Auth
+						</a>
 					</p>
 				{:else if !selectedPrinterPurchaseable && !selectedPrinterAlreadyPurchased && !canAffordPrinter}
 					<p class="mt-0.5 text-sm font-medium text-primary-600">
@@ -289,8 +291,10 @@
 							type="submit"
 							disabled={!selectedPrinterPurchaseable ||
 								selectedPrinterAlreadyPurchased ||
-								!canAffordPrinter}>Buy</button
+								!canAffordPrinter}
 						>
+							Buy
+						</button>
 					</form>
 				</div>
 			</div>

@@ -1,11 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": [
-		"typescript",
-		"import",
-		"oxc",
-		"unicorn"
-	],
+	"plugins": ["typescript", "import", "oxc", "unicorn"],
 	"categories": {
 		"correctness": "error"
 	},
@@ -14,12 +9,7 @@
 		"node": true,
 		"es2024": true
 	},
-	"ignorePatterns": [
-		"build/**",
-		".svelte-kit/**",
-		"drizzle/**",
-		"static/**"
-	],
+	"ignorePatterns": ["build/**", ".svelte-kit/**", "drizzle/**", "static/**"],
 	"rules": {
 		"typescript/no-base-to-string": "off"
 	}

@@ -11,7 +11,7 @@ Sentry.init({
 
 	tracesSampleRate: 1.0,
 
-	environment: env.PUBLIC_ENV ?? 'dev',
+	environment: env.PUBLIC_ENV ?? 'dev'
 
 	// uncomment the line below to enable Spotlight (https://spotlightjs.com)
 	// spotlight: import.meta.env.DEV,

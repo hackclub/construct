@@ -144,8 +144,10 @@
 							class="h-full cursor-pointer rounded-lg bg-primary-800 px-2 outline-primary-50 hover:bg-primary-700 hover:outline-3 focus:outline-3"
 							onclick={() => {
 								editorUploadFile = null;
-							}}>Clear</button
+							}}
 						>
+							Clear
+						</button>
 					</div>
 				</div>
 				<div class="mt-1">
@@ -249,15 +251,16 @@
 
 	<div class="mt-3">
 		<h2 class="mb-1 text-xl font-bold">Requirements</h2>
-		<ChecklistItem completed={data.project.timeSpent >= 60}>At least 60 minutes spent</ChecklistItem
-		>
+		<ChecklistItem completed={data.project.timeSpent >= 60}>
+			At least 60 minutes spent
+		</ChecklistItem>
 		<ChecklistItem completed={data.project.devlogCount >= 2}>At least 2 journal logs</ChecklistItem>
 		<ChecklistItem completed={data.project.description != ''}>
 			Project has a description
 		</ChecklistItem>
 		<ChecklistItem completed={printablesUrl}>Project has a Printables URL</ChecklistItem>
-		<ChecklistItem completed={hasEditorFile}
-			>Project has an editor file or URL
+		<ChecklistItem completed={hasEditorFile}>
+			Project has an editor file or URL
 			{#if editorUrl && editorUploadFile}
 				<span class="opacity-50">(you can't have both at the same time, silly!)</span>
 			{/if}
@@ -312,11 +315,11 @@
 		<h2 class="mb-2 text-xl font-bold">{submitAsClub ? 'Filament usage' : 'Estimate payout'}</h2>
 		<div class="themed-box p-3">
 			<label class="flex flex-col gap-1">
-				<span
-					>Filament usage <span class="opacity-50"
-						>(grams, enter 0 if you're printing this yourself)</span
-					></span
-				>
+				<span>
+					Filament usage <span class="opacity-50">
+						(grams, enter 0 if you're printing this yourself)
+					</span>
+				</span>
 				<input
 					type="number"
 					min="0"
@@ -330,11 +333,11 @@
 				<p class="mt-2 opacity-80">Club submissions do not receive personal currency rewards.</p>
 			{:else}
 				<p class="mt-2">
-					You'll get <span class="font-bold"
-						>{payoutEstimate.clay
+					You'll get <span class="font-bold">
+						{payoutEstimate.clay
 							? Math.round(payoutEstimate.clay * 10) / 10 + ' clay'
-							: Math.round((payoutEstimate.bricks ?? 0) * 10) / 10 + ' bricks'}</span
-					>
+							: Math.round((payoutEstimate.bricks ?? 0) * 10) / 10 + ' bricks'}
+					</span>
 				</p>
 				<p>
 					This is just an estimate, not a guarantee - your journal time might be adjusted after

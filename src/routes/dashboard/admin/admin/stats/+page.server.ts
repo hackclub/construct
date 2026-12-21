@@ -1,10 +1,18 @@
 import { db } from '$lib/server/db/index.js';
 import {
-	project, user, devlog, ship,
-	t1Review, legionReview, t2Review,
-	printerOrder, ovenpheusLog,
-	marketItemOrder, marketItem,
-	club, clubMembership
+	project,
+	user,
+	devlog,
+	ship,
+	t1Review,
+	legionReview,
+	t2Review,
+	printerOrder,
+	ovenpheusLog,
+	marketItemOrder,
+	marketItem,
+	club,
+	clubMembership
 } from '$lib/server/db/schema.js';
 import { error } from '@sveltejs/kit';
 import { count, eq, sql, and, ne, countDistinct, inArray } from 'drizzle-orm';
@@ -78,42 +86,42 @@ export async function load({ locals }) {
 		.groupBy(project.id)
 		.as('shippedProjects');
 
-	const [shippedStats] = await db.select({
-		count: count(),
-		totalTimeSpent: sql<number>`sum(${shippedProjects.timeSpent})`,
-		averageTimeSpent: sql<number>`avg(${shippedProjects.timeSpent})`,
-		totalDevlogs: sql<number>`sum(${shippedProjects.devlogCount})`,
-		averageDevlogs: sql<number>`avg(${shippedProjects.devlogCount})`,
-	}).from(shippedProjects);
+	const [shippedStats] = await db
+		.select({
+			count: count(),
+			totalTimeSpent: sql<number>`sum(${shippedProjects.timeSpent})`,
+			averageTimeSpent: sql<number>`avg(${shippedProjects.timeSpent})`,
+			totalDevlogs: sql<number>`sum(${shippedProjects.devlogCount})`,
+			averageDevlogs: sql<number>`avg(${shippedProjects.devlogCount})`
+		})
+		.from(shippedProjects);
 
 	// --- User Funnel ---
 	const [totalUsers] = await db.select({ count: count() }).from(user);
-	const [funnel] = await db.select({
-		withProject: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false)`,
-		submitted: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} != 'building')`,
-		t1Approved: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} in ('t1_approved', 'printing', 'printed', 't2_approved', 'finalized'))`,
-		printed: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} in ('printed', 't2_approved', 'finalized'))`,
-		finalized: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} = 'finalized')`,
-	}).from(project);
+	const [funnel] = await db
+		.select({
+			withProject: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false)`,
+			submitted: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} != 'building')`,
+			t1Approved: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} in ('t1_approved', 'printing', 'printed', 't2_approved', 'finalized'))`,
+			printed: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} in ('printed', 't2_approved', 'finalized'))`,
+			finalized: sql<number>`count(distinct ${project.userId}) filter (where ${project.deleted} = false and ${project.status} = 'finalized')`
+		})
+		.from(project);
 	// --- Hours Finalised (on finalized projects) ---
 	const hoursOnFinalized = await db
 		.select({
-			totalMinutes: sql<number>`sum(${devlog.timeSpent})`,
+			totalMinutes: sql<number>`sum(${devlog.timeSpent})`
 		})
 		.from(devlog)
 		.innerJoin(project, eq(devlog.projectId, project.id))
 		.where(
-			and(
-				eq(devlog.deleted, false),
-				eq(project.deleted, false),
-				eq(project.status, 'finalized')
-			)
+			and(eq(devlog.deleted, false), eq(project.deleted, false), eq(project.status, 'finalized'))
 		)
 		.groupBy(devlog.userId);
 
-	const hours10 = hoursOnFinalized.filter(r => Number(r.totalMinutes) >= 600).length;
-	const hours25 = hoursOnFinalized.filter(r => Number(r.totalMinutes) >= 1500).length;
-	const hours40 = hoursOnFinalized.filter(r => Number(r.totalMinutes) >= 2400).length;
+	const hours10 = hoursOnFinalized.filter((r) => Number(r.totalMinutes) >= 600).length;
+	const hours25 = hoursOnFinalized.filter((r) => Number(r.totalMinutes) >= 1500).length;
+	const hours40 = hoursOnFinalized.filter((r) => Number(r.totalMinutes) >= 2400).length;
 
 	// --- Printer Milestones ---
 	const [printerBought] = await db
@@ -138,149 +146,184 @@ export async function load({ locals }) {
 		hours40,
 		boughtPrinter: printerBought.count,
 		requestedPrinter: requestedPrinter.count,
-		printerFulfilled: printerFulfilled.count,
+		printerFulfilled: printerFulfilled.count
 	};
 
 	// --- Review Pipeline ---
-	const [t1Stats] = await db.select({
-		total: count(),
-		approve: sql<number>`count(*) filter (where ${t1Review.action} = 'approve')`,
-		approveNoPrint: sql<number>`count(*) filter (where ${t1Review.action} = 'approve_no_print')`,
-		reject: sql<number>`count(*) filter (where ${t1Review.action} = 'reject')`,
-		rejectLock: sql<number>`count(*) filter (where ${t1Review.action} = 'reject_lock')`,
-		addComment: sql<number>`count(*) filter (where ${t1Review.action} = 'add_comment')`,
-		uniqueReviewers: sql<number>`count(distinct ${t1Review.userId})`,
-	}).from(t1Review);
+	const [t1Stats] = await db
+		.select({
+			total: count(),
+			approve: sql<number>`count(*) filter (where ${t1Review.action} = 'approve')`,
+			approveNoPrint: sql<number>`count(*) filter (where ${t1Review.action} = 'approve_no_print')`,
+			reject: sql<number>`count(*) filter (where ${t1Review.action} = 'reject')`,
+			rejectLock: sql<number>`count(*) filter (where ${t1Review.action} = 'reject_lock')`,
+			addComment: sql<number>`count(*) filter (where ${t1Review.action} = 'add_comment')`,
+			uniqueReviewers: sql<number>`count(distinct ${t1Review.userId})`
+		})
+		.from(t1Review);
 
-	const [legionStats] = await db.select({
-		total: count(),
-		markForPrinting: sql<number>`count(*) filter (where ${legionReview.action} = 'mark_for_printing')`,
-		print: sql<number>`count(*) filter (where ${legionReview.action} = 'print')`,
-		reject: sql<number>`count(*) filter (where ${legionReview.action} = 'reject')`,
-		addComment: sql<number>`count(*) filter (where ${legionReview.action} = 'add_comment')`,
-		alreadyPrinted: sql<number>`count(*) filter (where ${legionReview.action} = 'already_printed')`,
-		uniqueReviewers: sql<number>`count(distinct ${legionReview.userId})`,
-		totalFilament: sql<number>`COALESCE(sum(${legionReview.filamentUsed}), 0)`,
-	}).from(legionReview);
+	const [legionStats] = await db
+		.select({
+			total: count(),
+			markForPrinting: sql<number>`count(*) filter (where ${legionReview.action} = 'mark_for_printing')`,
+			print: sql<number>`count(*) filter (where ${legionReview.action} = 'print')`,
+			reject: sql<number>`count(*) filter (where ${legionReview.action} = 'reject')`,
+			addComment: sql<number>`count(*) filter (where ${legionReview.action} = 'add_comment')`,
+			alreadyPrinted: sql<number>`count(*) filter (where ${legionReview.action} = 'already_printed')`,
+			uniqueReviewers: sql<number>`count(distinct ${legionReview.userId})`,
+			totalFilament: sql<number>`COALESCE(sum(${legionReview.filamentUsed}), 0)`
+		})
+		.from(legionReview);
 
-	const [t2Stats] = await db.select({
-		total: count(),
-		uniqueReviewers: sql<number>`count(distinct ${t2Review.userId})`,
-		avgMultiplier: sql<number>`COALESCE(avg(${t2Review.shopScoreMultiplier}), 0)`,
-	}).from(t2Review);
+	const [t2Stats] = await db
+		.select({
+			total: count(),
+			uniqueReviewers: sql<number>`count(distinct ${t2Review.userId})`,
+			avgMultiplier: sql<number>`COALESCE(avg(${t2Review.shopScoreMultiplier}), 0)`
+		})
+		.from(t2Review);
 
-	const [awaitingT1] = await db.select({
-		count: count(),
-	}).from(project)
+	const [awaitingT1] = await db
+		.select({
+			count: count()
+		})
+		.from(project)
 		.where(and(eq(project.deleted, false), eq(project.status, 'submitted')));
 
-	const [awaitingPrint] = await db.select({
-		count: count(),
-	}).from(project)
+	const [awaitingPrint] = await db
+		.select({
+			count: count()
+		})
+		.from(project)
 		.where(and(eq(project.deleted, false), eq(project.status, 't1_approved')));
 
-	const [awaitingT2] = await db.select({
-		count: count(),
-	}).from(project)
+	const [awaitingT2] = await db
+		.select({
+			count: count()
+		})
+		.from(project)
 		.where(and(eq(project.deleted, false), eq(project.status, 'printed')));
 
 	// --- Printer Ecosystem ---
-	const printerFulfilment = await db.select({
-		status: user.printerFulfilment,
-		count: count(),
-	})
+	const printerFulfilment = await db
+		.select({
+			status: user.printerFulfilment,
+			count: count()
+		})
 		.from(user)
 		.groupBy(user.printerFulfilment);
 
-	const [basePrinterStats] = await db.select({
-		hasBase: sql<number>`count(*) filter (where ${user.hasBasePrinter} = true)`,
-		noBase: sql<number>`count(*) filter (where ${user.hasBasePrinter} = false)`,
-	}).from(user);
+	const [basePrinterStats] = await db
+		.select({
+			hasBase: sql<number>`count(*) filter (where ${user.hasBasePrinter} = true)`,
+			noBase: sql<number>`count(*) filter (where ${user.hasBasePrinter} = false)`
+		})
+		.from(user);
 
-	const [printerOrderCount] = await db.select({
-		count: count(),
-	}).from(printerOrder);
+	const [printerOrderCount] = await db
+		.select({
+			count: count()
+		})
+		.from(printerOrder);
 
-	const [printedProjectCount] = await db.select({
-		count: count(),
-	}).from(project)
-		.where(and(
-			eq(project.deleted, false),
-			inArray(project.status, ['printed', 't2_approved', 'finalized'])
-		));
+	const [printedProjectCount] = await db
+		.select({
+			count: count()
+		})
+		.from(project)
+		.where(
+			and(
+				eq(project.deleted, false),
+				inArray(project.status, ['printed', 't2_approved', 'finalized'])
+			)
+		);
 
 	// --- Trust Distribution ---
-	const trustDistribution = await db.select({
-		trust: user.hackatimeTrust,
-		count: count(),
-	})
+	const trustDistribution = await db
+		.select({
+			trust: user.hackatimeTrust,
+			count: count()
+		})
 		.from(user)
 		.groupBy(user.hackatimeTrust)
 		.orderBy(user.hackatimeTrust);
 
 	// --- Club Stats ---
-	const [clubStats] = await db.select({
-		totalClubs: count(),
-	}).from(club);
+	const [clubStats] = await db
+		.select({
+			totalClubs: count()
+		})
+		.from(club);
 
-	const [membershipStats] = await db.select({
-		totalMemberships: count(),
-	}).from(clubMembership);
+	const [membershipStats] = await db
+		.select({
+			totalMemberships: count()
+		})
+		.from(clubMembership);
 
 	// --- Economy: Ovenpheus ---
-	const [ovenpheusStats] = await db.select({
-		totalClay: sql<number>`COALESCE(sum(${ovenpheusLog.clay}), 0)`,
-		totalBricks: sql<number>`COALESCE(sum(${ovenpheusLog.bricksReceived}), 0)`,
-		totalConversions: count(),
-	}).from(ovenpheusLog);
+	const [ovenpheusStats] = await db
+		.select({
+			totalClay: sql<number>`COALESCE(sum(${ovenpheusLog.clay}), 0)`,
+			totalBricks: sql<number>`COALESCE(sum(${ovenpheusLog.bricksReceived}), 0)`,
+			totalConversions: count()
+		})
+		.from(ovenpheusLog);
 
 	// --- Market Orders ---
-	const orderStatusBreakdown = await db.select({
-		status: marketItemOrder.status,
-		count: count(),
-	})
+	const orderStatusBreakdown = await db
+		.select({
+			status: marketItemOrder.status,
+			count: count()
+		})
 		.from(marketItemOrder)
 		.where(eq(marketItemOrder.deleted, false))
 		.groupBy(marketItemOrder.status);
 
 	// --- Market Items ---
-	const [marketItemStats] = await db.select({
-		total: count(),
-		public: sql<number>`count(*) filter (where ${marketItem.isPublic} = true)`,
-		private: sql<number>`count(*) filter (where ${marketItem.isPublic} = false)`,
-	}).from(marketItem)
+	const [marketItemStats] = await db
+		.select({
+			total: count(),
+			public: sql<number>`count(*) filter (where ${marketItem.isPublic} = true)`,
+			private: sql<number>`count(*) filter (where ${marketItem.isPublic} = false)`
+		})
+		.from(marketItem)
 		.where(eq(marketItem.deleted, false));
 
 	// --- Trends Over Time ---
-	const usersOverTime = await db.select({
-		month: sql<string>`date_trunc('week', ${user.createdAt})`,
-		count: count(),
-	})
+	const usersOverTime = await db
+		.select({
+			month: sql<string>`date_trunc('week', ${user.createdAt})`,
+			count: count()
+		})
 		.from(user)
 		.groupBy(sql`date_trunc('week', ${user.createdAt})`)
 		.orderBy(sql`date_trunc('week', ${user.createdAt})`);
 
-	const projectsOverTime = await db.select({
-		month: sql<string>`date_trunc('week', ${project.createdAt})`,
-		count: count(),
-	})
+	const projectsOverTime = await db
+		.select({
+			month: sql<string>`date_trunc('week', ${project.createdAt})`,
+			count: count()
+		})
 		.from(project)
 		.where(eq(project.deleted, false))
 		.groupBy(sql`date_trunc('week', ${project.createdAt})`)
 		.orderBy(sql`date_trunc('week', ${project.createdAt})`);
 
-	const submissionsOverTime = await db.select({
-		month: sql<string>`date_trunc('week', ${ship.timestamp})`,
-		count: count(),
-	})
+	const submissionsOverTime = await db
+		.select({
+			month: sql<string>`date_trunc('week', ${ship.timestamp})`,
+			count: count()
+		})
 		.from(ship)
 		.groupBy(sql`date_trunc('week', ${ship.timestamp})`)
 		.orderBy(sql`date_trunc('week', ${ship.timestamp})`);
 
-	const devlogHoursOverTime = await db.select({
-		month: sql<string>`date_trunc('week', ${devlog.createdAt})`,
-		hours: sql<number>`COALESCE(sum(${devlog.timeSpent}) / 60.0, 0)`,
-	})
+	const devlogHoursOverTime = await db
+		.select({
+			month: sql<string>`date_trunc('week', ${devlog.createdAt})`,
+			hours: sql<number>`COALESCE(sum(${devlog.timeSpent}) / 60.0, 0)`
+		})
 		.from(devlog)
 		.where(eq(devlog.deleted, false))
 		.groupBy(sql`date_trunc('week', ${devlog.createdAt})`)
@@ -312,6 +355,6 @@ export async function load({ locals }) {
 		usersOverTime,
 		projectsOverTime,
 		submissionsOverTime,
-		devlogHoursOverTime,
+		devlogHoursOverTime
 	};
 }

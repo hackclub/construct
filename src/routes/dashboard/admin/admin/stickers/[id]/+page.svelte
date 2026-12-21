@@ -43,9 +43,9 @@
 							};
 						}}
 					>
-						<button type="submit" class="button md dark-red" disabled={logoutPending}
-							>Log out user</button
-						>
+						<button type="submit" class="button md dark-red" disabled={logoutPending}>
+							Log out user
+						</button>
 					</form>
 				</div>
 			</div>
@@ -56,13 +56,15 @@
 				class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 			>
 				<DataCard title="Slack ID">
-					<code
-						><a
+					<code>
+						<a
 							class="underline"
 							href={`https://hackclub.slack.com/team/${user.slackId}`}
-							target="_blank">{user.slackId}</a
-						></code
-					>
+							target="_blank"
+						>
+							{user.slackId}
+						</a>
+					</code>
 				</DataCard>
 				<DataCard title="IDV ID">
 					<code>{user.idvId}</code>
@@ -74,8 +76,10 @@
 					<a
 						class="underline"
 						href={`https://joe.fraud.hackclub.com/profile/${user.slackId}`}
-						target="_blank">{user.hackatimeTrust}</a
+						target="_blank"
 					>
+						{user.hackatimeTrust}
+					</a>
 				</DataCard>
 				<DataCard title="Has base printer">
 					{user.hasBasePrinter ? 'Yes' : 'No'}
@@ -168,7 +172,7 @@
 			<h2 class="mt-2 text-2xl font-bold">Clicky button</h2>
 			<div class="themed-box mb-5 p-3">
 				<form
-					action={user.stickersShipped ? "?/unfulfil" : "?/fulfil"}
+					action={user.stickersShipped ? '?/unfulfil' : '?/fulfil'}
 					method="POST"
 					use:enhance={() => {
 						formPending = true;
@@ -178,9 +182,9 @@
 						};
 					}}
 				>
-					<button type="submit" class="button md primary w-full" disabled={formPending}
-						>{user.stickersShipped ? 'Unmark fulfilled' : 'Mark fulfilled'}</button
-					>
+					<button type="submit" class="button md primary w-full" disabled={formPending}>
+						{user.stickersShipped ? 'Unmark fulfilled' : 'Mark fulfilled'}
+					</button>
 				</form>
 			</div>
 		</div>

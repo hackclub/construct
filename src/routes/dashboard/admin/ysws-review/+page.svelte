@@ -125,9 +125,9 @@
 						</select>
 					</label>
 				</div>
-				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}
-					>Apply!</button
-				>
+				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}>
+					Apply!
+				</button>
 			</form>
 		</div>
 		<div class="themed-box grow p-3 lg:min-w-[30%]">
@@ -191,9 +191,9 @@
 						<span class="grow truncate">{project.project.name}</span>
 					</h1>
 					<p class="text-sm">
-						by <a class="relative z-2 underline" href={`../users/${project.user?.id}`}
-							>{project.user?.name}</a
-						>
+						by <a class="relative z-2 underline" href={`../users/${project.user?.id}`}>
+							{project.user?.name}
+						</a>
 					</p>
 					<p class="grow">{project.project.description}</p>
 					{#if project.project.url && project.project.url.length > 0}

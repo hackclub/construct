@@ -1,6 +1,14 @@
 <script lang="ts">
 	import CharCountedTextarea from '$lib/components/CharCountedTextarea.svelte';
-	import { SquarePen, Trash, Ship, Lock, ClipboardPenLine, Box, ClipboardPen } from '@lucide/svelte';
+	import {
+		SquarePen,
+		Trash,
+		Ship,
+		Lock,
+		ClipboardPenLine,
+		Box,
+		ClipboardPen
+	} from '@lucide/svelte';
 	import relativeDate from 'tiny-relative-date';
 	import type { PageProps } from './$types';
 	import Devlog from '$lib/components/Devlog.svelte';
@@ -124,9 +132,9 @@
 	<div class="mb-6 grow">
 		<p class="text-sm">
 			{#if data.projectUser}
-				<a href={`/dashboard/users/${data.project.userId}`} class="truncate underline"
-					>{data.projectUser.name}</a
-				> ∙
+				<a href={`/dashboard/users/${data.project.userId}`} class="truncate underline">
+					{data.projectUser.name}
+				</a> ∙
 			{/if}
 			Created
 			<abbr title={`${data.project.createdAt.toUTCString()}`}>
@@ -393,9 +401,9 @@
 					</label>
 				</div>
 			</div>
-			<button type="submit" class="button md primary" disabled={formPending}
-				>Add journal entry!</button
-			>
+			<button type="submit" class="button md primary" disabled={formPending}>
+				Add journal entry!
+			</button>
 		</form>
 	{:else}
 		<p>

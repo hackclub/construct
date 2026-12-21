@@ -1,29 +1,27 @@
 {
-  "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "useTabs": true,
-  "singleQuote": true,
-  "trailingComma": "none",
-  "printWidth": 100,
-  "sortPackageJson": false,
-  "sortTailwindcss": {
-    "stylesheet": "./src/app.css"
-  },
-  "svelte": {},
-  "associations": [
-    {
-      "files": [
-        "*.svelte"
-      ],
-      "language": "svelte"
-    }
-  ],
-  "ignorePatterns": [
-    "package-lock.json",
-    "pnpm-lock.yaml",
-    "yarn.lock",
-    "bun.lock",
-    "bun.lockb",
-    "/static/",
-    "/drizzle/"
-  ]
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"singleQuote": true,
+	"trailingComma": "none",
+	"printWidth": 100,
+	"sortPackageJson": false,
+	"sortTailwindcss": {
+		"stylesheet": "./src/app.css"
+	},
+	"svelte": {},
+	"associations": [
+		{
+			"files": ["*.svelte"],
+			"language": "svelte"
+		}
+	],
+	"ignorePatterns": [
+		"package-lock.json",
+		"pnpm-lock.yaml",
+		"yarn.lock",
+		"bun.lock",
+		"bun.lockb",
+		"/static/",
+		"/drizzle/"
+	]
 }
