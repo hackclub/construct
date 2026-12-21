@@ -227,16 +227,6 @@ export async function load({ locals }) {
 		totalMemberships: count(),
 	}).from(clubMembership);
 
-	const clubSizes = await db.select({
-		id: club.id,
-		name: club.name,
-		count: sql<number>`count(${clubMembership.id})`,
-	})
-		.from(club)
-		.leftJoin(clubMembership, eq(club.id, clubMembership.clubId))
-		.groupBy(club.id, club.name)
-		.orderBy(sql`count(${clubMembership.id}) desc`);
-
 	// --- Economy: Ovenpheus ---
 	const [ovenpheusStats] = await db.select({
 		totalClay: sql<number>`COALESCE(sum(${ovenpheusLog.clay}), 0)`,

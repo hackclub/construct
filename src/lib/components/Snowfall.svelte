@@ -41,7 +41,7 @@
         canvas.height = Math.floor(height * dpr);
         canvas.style.width = width + 'px';
         canvas.style.height = height + 'px';
-        ctx && ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function populateFlakes(target: number) {
