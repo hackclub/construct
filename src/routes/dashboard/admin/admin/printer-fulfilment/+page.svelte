@@ -42,9 +42,9 @@
 						{/each}
 					</select>
 				</label>
-				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}
-					>Apply!</button
-				>
+				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}>
+					Apply!
+				</button>
 			</form>
 		</div>
 	</div>
@@ -67,17 +67,13 @@
 				<div
 					class="themed-box relative flex flex-col p-3 shadow-lg/20 transition-all hover:scale-102"
 				>
-					<a
-						class="absolute inset-0 z-1"
-						href={`printer-fulfilment/${user.id}`}
-						aria-label="user"
+					<a class="absolute inset-0 z-1" href={`printer-fulfilment/${user.id}`} aria-label="user"
 					></a>
 					<h1 class="flex flex-row gap-1 text-xl font-semibold">
 						<span class="grow truncate">{user.name}</span>
-						<span
-							class="rounded-sm bg-primary-800 px-1 text-sm font-normal"
-							>{fulfilmentStatusLabels[user.printerFulfilment]}</span
-						>
+						<span class="rounded-sm bg-primary-800 px-1 text-sm font-normal">
+							{fulfilmentStatusLabels[user.printerFulfilment]}
+						</span>
 					</h1>
 					<code>{user.slackId}</code>
 				</div>

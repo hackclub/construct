@@ -30,12 +30,12 @@
 			return async ({ update }) => {
 				await update();
 				formPending = false;
-				document.getElementById("id-input")!.focus();
+				document.getElementById('id-input')!.focus();
 			};
 		}}
 	>
 		<div class="flex flex-row gap-3">
-			<label class="flex flex-col grow">
+			<label class="flex grow flex-col">
 				<input
 					type="number"
 					name="id"
@@ -46,19 +46,25 @@
 				/>
 			</label>
 			<div class="flex flex-col justify-center">
-				<button type="submit" class="button md primary" disabled={formPending}
-					>Mark fulfilled</button
-				>
+				<button type="submit" class="button md primary" disabled={formPending}>
+					Mark fulfilled
+				</button>
 			</div>
 		</div>
 		{#if form?.alreadyFulfilled}
-			<p class="text-sm mt-1.5">Already fulfilled, go to <a href={`stickers/${form.id}`} class="underline">fulfillment page</a></p>
+			<p class="mt-1.5 text-sm">
+				Already fulfilled, go to <a href={`stickers/${form.id}`} class="underline">
+					fulfillment page
+				</a>
+			</p>
 		{/if}
 		{#if form?.userNotFound}
-			<p class="text-sm mt-1.5">User not found</p>
+			<p class="mt-1.5 text-sm">User not found</p>
 		{/if}
 		{#if form?.fulfilled}
-			<p class="text-sm mt-1.5">Fulfilled <a href={`stickers/${form.id}`} class="underline">user</a></p>
+			<p class="mt-1.5 text-sm">
+				Fulfilled <a href={`stickers/${form.id}`} class="underline">user</a>
+			</p>
 		{/if}
 	</form>
 

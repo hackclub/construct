@@ -1,25 +1,22 @@
-FROM node:22-bullseye-slim AS builder
+FROM dhi.io/bun:1-dev AS build
 WORKDIR /app
-COPY package*.json ./
-ENV DATABASE_HOST=localhost
-RUN npm ci
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY . .
 ENV PUBLIC_ENV=production
 ENV APP_SECRET_KEY=building_secret
-RUN npm run build
-RUN npm prune --production
+RUN bun run build && rm -rf node_modules && bun install --frozen-lockfile --production
 
-FROM node:22-bullseye-slim
+FROM dhi.io/bun:1
 WORKDIR /app
-COPY --from=builder /app/build build/
-COPY --from=builder /app/node_modules node_modules/
-COPY package.json .
-COPY drizzle.config.ts .
-COPY drizzle ./drizzle
-COPY server.js .
-ENV DATABASE_HOST=localhost
-ENV BODY_SIZE_LIMIT=80M
-ENV PUBLIC_ENV=production
-EXPOSE 3000
+COPY --from=build --chown=65532:65532 /app/build build/
+COPY --from=build --chown=65532:65532 /app/node_modules node_modules/
+COPY --from=build --chown=65532:65532 /app/drizzle drizzle/
+COPY --from=build --chown=65532:65532 /app/package.json /app/server.js ./
 ENV NODE_ENV=production
-CMD ["sh","-c","mkdir -p /uploads/images && mkdir -p /uploads/models && npm run db:migrate && node server.js"]
+ENV PUBLIC_ENV=production
+ENV BODY_SIZE_LIMIT=80M
+ENV PORT=3000
+USER 65532
+EXPOSE 3000
+CMD ["bun", "server.js"]

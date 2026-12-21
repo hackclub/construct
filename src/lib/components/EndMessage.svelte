@@ -1,5 +1,5 @@
 <script>
-	import { END_DATE } from "$lib/defs";
+	import { END_DATE } from '$lib/defs';
 </script>
 
 <div
@@ -18,9 +18,7 @@
 		<p class="mt-1"><strong>Note:</strong> Clubs' projects will not be impacted.</p>
 	{:else}
 		<h2 class="text-xl font-bold text-primary-400">Construct has ended!</h2>
-		<p>
-			Construct has ended.
-		</p>
+		<p>Construct has ended.</p>
 		<p>
 			The market is still open and you can still re-ship rejected projects, however you can't ship
 			new projects.

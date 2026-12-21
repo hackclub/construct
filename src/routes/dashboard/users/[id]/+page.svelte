@@ -35,9 +35,9 @@
 			</p>
 
 			<p>
-				Market score: <span class="rounded-xl bg-primary-800 px-1"
-					>{data.requestedUser.shopScore}</span
-				>
+				Market score: <span class="rounded-xl bg-primary-800 px-1">
+					{data.requestedUser.shopScore}
+				</span>
 			</p>
 
 			<Calendar />

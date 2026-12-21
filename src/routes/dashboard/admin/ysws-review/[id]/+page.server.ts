@@ -5,7 +5,7 @@ import { eq, and, asc, sql, desc } from 'drizzle-orm';
 import type { Actions } from './$types';
 import { sendSlackDM } from '$lib/server/slack.js';
 import { airtableBase } from '$lib/server/airtable';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { decrypt } from '$lib/server/encryption';
 import { getUserData } from '$lib/server/idvUserData';
 import { getReviewHistory } from '../../getReviewHistory.server';
@@ -201,6 +201,10 @@ export const actions = {
 			return error(404, { message: 'project not found' });
 		}
 
+		if (queriedProject.user?.id === locals.user.id) {
+			return error(403, { message: "you can't review your own project" });
+		}
+
 		const data = await request.formData();
 		const notes = data.get('notes')?.toString();
 		const feedback = data.get('feedback')?.toString();
@@ -354,6 +358,23 @@ export const actions = {
 			}
 		}
 
+		const firstReview = queriedProject.project.status === 'printed';
+
+		const moved = await db
+			.update(project)
+			.set({
+				status,
+				submittedToAirtable: true
+			})
+			.where(
+				firstReview ? and(eq(project.id, id), eq(project.status, 'printed')) : eq(project.id, id)
+			)
+			.returning({ id: project.id });
+
+		if (firstReview && !moved.length) {
+			return error(409, { message: 'project was already reviewed' });
+		}
+
 		await db.insert(t2Review).values({
 			projectId: id,
 			userId: locals.user.id,
@@ -363,26 +384,18 @@ export const actions = {
 			shopScore: parsedShopScore
 		});
 
-		await db
-			.update(project)
-			.set({
-				status,
-				submittedToAirtable: true
-			})
-			.where(eq(project.id, id));
-
-		if (queriedProject.project.status === 'printed') {
+		if (firstReview) {
 			// Clay payout for reviewer
 			await db
 				.update(user)
 				.set({
-					clay: locals.user.clay + T2_PAYOUT_CLAY
+					clay: sql`${user.clay} + ${T2_PAYOUT_CLAY}`
 				})
 				.where(eq(user.id, locals.user.id));
 		}
 
 		if (queriedProject.user) {
-			if (!isClubShip) {
+			if (firstReview && !isClubShip) {
 				const payouts = calculatePayouts(
 					queriedProject.timeSpent,
 					await getLatestPrintFilament(id),
@@ -440,7 +453,7 @@ export const actions = {
 		const parsedTimeSpent = parseInt(timeSpent.toString());
 
 		const [queriedDevlog] = await db
-			.select({ id: devlog.id })
+			.select({ id: devlog.id, userId: devlog.userId })
 			.from(devlog)
 			.where(
 				and(eq(devlog.deleted, false), eq(devlog.projectId, id), eq(devlog.id, parsedDevlogId))
@@ -449,6 +462,10 @@ export const actions = {
 
 		if (!queriedDevlog) {
 			return error(404, { message: 'devlog not found' });
+		}
+
+		if (queriedDevlog.userId === locals.user.id) {
+			return error(403, { message: "you can't override your own devlog" });
 		}
 
 		await db

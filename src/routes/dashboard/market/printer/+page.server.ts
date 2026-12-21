@@ -30,10 +30,6 @@ export const actions = {
 			throw error(500);
 		}
 
-		if (locals.user.printerFulfilment !== 'none') {
-			throw error(400, { message: 'already in fulfilment queue or fulfilled' });
-		}
-
 		const data = await request.formData();
 		const unparsedPath = data.get('printerPath')?.toString();
 		const { path: printerPath }: { path: number[] | undefined } =
@@ -43,82 +39,94 @@ export const actions = {
 			throw error(400, { message: 'bad printer path' });
 		}
 
-		const purchaseablePrinters = getPurchaseablePrinters(locals.user.printer.path);
-		const isPurchaseable = purchaseablePrinters.some(
-			(arr) =>
-				arr.length === printerPath.length &&
-				arr.every((value, index) => value === printerPath[index])
-		);
+		await db.transaction(async (tx) => {
+			const [buyer] = await tx
+				.select()
+				.from(user)
+				.where(eq(user.id, locals.user!.id))
+				.for('update');
 
-		if (!isPurchaseable) {
-			throw error(400, { message: 'printer not purchaseable' });
-		}
-
-		const printer = getPrinterFromPath(printerPath);
-
-		const printerOrders = await db
-			.select({
-				printer: printerOrder.printer
-			})
-			.from(printerOrder)
-			.where(eq(printerOrder.userId, locals.user.id));
-		const purchasedPrinters = printerOrders.map((order) => order.printer.path);
-		const alreadyPurchased = purchasedPrinters.some(
-					(arr: number[]) =>
-						arr.length === printerPath.length &&
-						arr.every((value, index) => value === printerPath[index])
-				)
-
-		if (printer.singlePurchase && alreadyPurchased) {
-			throw error(400, { message: "already purchased" });
-		}
-
-		if (printer.isBasePrinter) {
-			if (locals.user.clay < BASE_PRINTER_CLAY) {
-				throw error(400, { message: "can't afford" });
+			if (buyer.printerFulfilment !== 'none') {
+				throw error(400, { message: 'already in fulfilment queue or fulfilled' });
 			}
 
-			await db
-				.update(user)
-				.set({
-					clay: locals.user.clay - BASE_PRINTER_CLAY,
-					printer: { path: printerPath },
-					hasBasePrinter: true
-				})
-				.where(eq(user.id, locals.user.id));
-
-			await db.insert(printerOrder).values({
-				userId: locals.user.id,
-				printer: { path: printerPath },
-				clayPaid: BASE_PRINTER_CLAY
-			});
-		} else {
-			const price = calculateMarketPrice(
-				printer.minBrick ?? 0,
-				printer.maxBrick ?? 0,
-				printer.minShopScore ?? 0,
-				printer.maxShopScore ?? 0,
-				locals.user.shopScore
+			const purchaseablePrinters = getPurchaseablePrinters(buyer.printer.path);
+			const isPurchaseable = purchaseablePrinters.some(
+				(arr) =>
+					arr.length === printerPath.length &&
+					arr.every((value, index) => value === printerPath[index])
 			);
 
-			if (locals.user.brick < price) {
-				throw error(400, { message: "can't afford" });
+			if (!isPurchaseable) {
+				throw error(400, { message: 'printer not purchaseable' });
 			}
 
-			await db
-				.update(user)
-				.set({
-					brick: locals.user.brick - price,
-					printer: { path: printer.singlePurchase ? printerPath : locals.user.printer.path }
-				})
-				.where(eq(user.id, locals.user.id));
+			const printer = getPrinterFromPath(printerPath);
 
-			await db.insert(printerOrder).values({
-				userId: locals.user.id,
-				printer: { path: printerPath },
-				bricksPaid: price
-			});
-		}
+			const printerOrders = await tx
+				.select({
+					printer: printerOrder.printer
+				})
+				.from(printerOrder)
+				.where(eq(printerOrder.userId, buyer.id));
+			const purchasedPrinters = printerOrders.map((order) => order.printer.path);
+			const alreadyPurchased = purchasedPrinters.some(
+				(arr: number[]) =>
+					arr.length === printerPath.length &&
+					arr.every((value, index) => value === printerPath[index])
+			);
+
+			if (printer.singlePurchase && alreadyPurchased) {
+				throw error(400, { message: 'already purchased' });
+			}
+
+			if (printer.isBasePrinter) {
+				if (buyer.clay < BASE_PRINTER_CLAY) {
+					throw error(400, { message: "can't afford" });
+				}
+
+				await tx
+					.update(user)
+					.set({
+						clay: buyer.clay - BASE_PRINTER_CLAY,
+						printer: { path: printerPath },
+						hasBasePrinter: true
+					})
+					.where(eq(user.id, buyer.id));
+
+				await tx.insert(printerOrder).values({
+					userId: buyer.id,
+					printer: { path: printerPath },
+					clayPaid: BASE_PRINTER_CLAY
+				});
+			} else {
+				const price = calculateMarketPrice(
+					printer.minBrick ?? 0,
+					printer.maxBrick ?? 0,
+					printer.minShopScore ?? 0,
+					printer.maxShopScore ?? 0,
+					buyer.shopScore
+				);
+
+				if (buyer.brick < price) {
+					throw error(400, { message: "can't afford" });
+				}
+
+				await tx
+					.update(user)
+					.set({
+						brick: buyer.brick - price,
+						printer: { path: printer.singlePurchase ? printerPath : buyer.printer.path }
+					})
+					.where(eq(user.id, buyer.id));
+
+				await tx.insert(printerOrder).values({
+					userId: buyer.id,
+					printer: { path: printerPath },
+					bricksPaid: price
+				});
+			}
+		});
 
 		return { success: true };
 	}

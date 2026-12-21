@@ -1,6 +1,6 @@
 import { handleErrorWithSentry, replayIntegration } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
-import { env } from '$env/dynamic/public';
+import * as env from '$app/env/public';
 
 Sentry.init({
 	dsn:
@@ -9,9 +9,6 @@ Sentry.init({
 			: '',
 
 	tracesSampleRate: 1.0,
-
-	// Enable logs to be sent to Sentry
-	enableLogs: true,
 
 	// Environment
 	environment: env.PUBLIC_ENV ?? 'dev',
@@ -25,11 +22,7 @@ Sentry.init({
 	replaysOnErrorSampleRate: 1.0,
 
 	// If you don't want to use Session Replay, just remove the line below:
-	integrations: [replayIntegration()],
-
-	// Disable sending user PII (Personally Identifiable Information)
-	// https://docs.sentry.io/platforms/javascript/guides/sveltekit/configuration/options/#sendDefaultPii
-	sendDefaultPii: false
+	integrations: [replayIntegration()]
 });
 
 // If you have a custom error handler, pass it to `handleErrorWithSentry`

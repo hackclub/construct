@@ -18,7 +18,9 @@ export async function load({ locals }) {
 			joinCode: club.joinCode,
 			createdAt: club.createdAt,
 			memberCount: sql<number>`count(distinct ${clubMembership.userId})`,
-			leaderName: sql<string | null>`min(case when ${clubMembership.role} = 'leader' then ${user.name} else null end)`
+			leaderName: sql<
+				string | null
+			>`min(case when ${clubMembership.role} = 'leader' then ${user.name} else null end)`
 		})
 		.from(club)
 		.leftJoin(clubMembership, eq(clubMembership.clubId, club.id))

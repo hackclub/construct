@@ -50,9 +50,9 @@
 							};
 						}}
 					>
-						<button type="submit" class="button md primary" disabled={hackatimePending}
-							>Refresh Hackatime trust</button
-						>
+						<button type="submit" class="button md primary" disabled={hackatimePending}>
+							Refresh Hackatime trust
+						</button>
 					</form>
 				</div>
 				<div>
@@ -67,9 +67,9 @@
 							};
 						}}
 					>
-						<button type="submit" class="button md primary" disabled={impersonatePending}
-							>Impersonate</button
-						>
+						<button type="submit" class="button md primary" disabled={impersonatePending}>
+							Impersonate
+						</button>
 					</form>
 				</div>
 				<div>
@@ -84,9 +84,9 @@
 							};
 						}}
 					>
-						<button type="submit" class="button md dark-red" disabled={logoutPending}
-							>Log out user</button
-						>
+						<button type="submit" class="button md dark-red" disabled={logoutPending}>
+							Log out user
+						</button>
 					</form>
 				</div>
 			</div>
@@ -97,13 +97,15 @@
 				class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 			>
 				<DataCard title="Slack ID">
-					<code
-						><a
+					<code>
+						<a
 							class="underline"
 							href={`https://hackclub.slack.com/team/${user.slackId}`}
-							target="_blank">{user.slackId}</a
-						></code
-					>
+							target="_blank"
+						>
+							{user.slackId}
+						</a>
+					</code>
 				</DataCard>
 				<DataCard title="IDV ID">
 					<code>{user.idvId}</code>
@@ -115,8 +117,10 @@
 					<a
 						class="underline"
 						href={`https://joe.fraud.hackclub.com/profile/${user.slackId}`}
-						target="_blank">{user.hackatimeTrust}</a
+						target="_blank"
 					>
+						{user.hackatimeTrust}
+					</a>
 				</DataCard>
 				<DataCard title="Has base printer">
 					{user.hasBasePrinter ? 'Yes' : 'No'}
@@ -201,15 +205,14 @@
 							class="themed-input-on-box"
 							placeholder="they bribed me"
 							required
-							bind:value={reason}
-						></textarea>
+							bind:value={reason}></textarea>
 					</label>
 					{#if form?.currency?.invalidFields}
 						<p class="w-full text-center text-sm">Invalid fields</p>
 					{/if}
-					<button type="submit" class="button md primary mt-3 w-full" disabled={currencyPending}
-						>Apply!</button
-					>
+					<button type="submit" class="button md primary mt-3 w-full" disabled={currencyPending}>
+						Apply!
+					</button>
 				</form>
 			</div>
 
@@ -254,9 +257,9 @@
 							<span class="font-medium">Has admin</span>
 						</label>
 					</div>
-					<button type="submit" class="button md primary mt-3 w-full" disabled={privilegesPending}
-						>Apply!</button
-					>
+					<button type="submit" class="button md primary mt-3 w-full" disabled={privilegesPending}>
+						Apply!
+					</button>
 				</form>
 			</div>
 
@@ -285,9 +288,9 @@
 					{#if form?.changeTrust?.invalidTrust}
 						<p class="w-full text-center text-sm">Invalid trust level</p>
 					{/if}
-					<button type="submit" class="button md primary mt-3 w-full" disabled={changeTrustPending}
-						>Apply!</button
-					>
+					<button type="submit" class="button md primary mt-3 w-full" disabled={changeTrustPending}>
+						Apply!
+					</button>
 				</form>
 			</div>
 
@@ -359,9 +362,9 @@
 							};
 						}}
 					>
-						<button type="submit" class="button md primary" disabled={fetchPIIPending}
-							>go fetch</button
-						>
+						<button type="submit" class="button md primary" disabled={fetchPIIPending}>
+							go fetch
+						</button>
 						<p class="mt-1">{form?.fetchPII?.errorMessage}</p>
 					</form>
 				{/if}

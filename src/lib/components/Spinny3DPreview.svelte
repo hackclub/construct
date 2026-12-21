@@ -1,6 +1,9 @@
 <script lang="ts">
 	import * as THREE from 'three';
-	import { ThreeMFLoader, OrbitControls, OBJLoader, STLLoader } from 'three/examples/jsm/Addons.js';
+	import { ThreeMFLoader } from 'three/examples/jsm/loaders/3MFLoader.js';
+	import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+	import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+	import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 	import { onDestroy, onMount } from 'svelte';
 	import fileSizeFromUrl from '$lib/utils';
 

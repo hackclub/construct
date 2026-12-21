@@ -69,7 +69,7 @@
 					<div class="flex items-center gap-2">
 						<Building2 size={20} class="shrink-0" />
 						<h2 class="truncate text-xl font-semibold">{c.name}</h2>
-						<span class="ml-auto whitespace-nowrap rounded-sm bg-primary-700 px-1.5 py-0.5 text-xs">
+						<span class="ml-auto rounded-sm bg-primary-700 px-1.5 py-0.5 text-xs whitespace-nowrap">
 							{c.shipCount} shipped
 						</span>
 					</div>
@@ -78,7 +78,8 @@
 						<p><span class="opacity-60">Hours:</span> {formatMinutes(c.totalMinutes)}</p>
 						<p><span class="opacity-60">Devlogs:</span> {c.devlogCount}</p>
 						<p>
-							<span class="opacity-60">Avg:</span> {formatMinutes(c.avgMinutesPerMember)}
+							<span class="opacity-60">Avg:</span>
+							{formatMinutes(c.avgMinutesPerMember)}
 							/member
 						</p>
 					</div>

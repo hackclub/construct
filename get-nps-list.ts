@@ -29,9 +29,7 @@ export async function getUserData(token: string) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const data: string | any[] = [
-	
-];
+const data: string | any[] = [];
 
 const failed: number[][] = [];
 

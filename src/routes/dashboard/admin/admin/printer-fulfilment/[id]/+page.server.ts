@@ -24,10 +24,7 @@ export async function load({ locals, params }) {
 		throw error(404, { message: 'user not found' });
 	}
 
-	const orders = await db
-		.select()
-		.from(printerOrder)
-		.where(eq(printerOrder.userId, id));
+	const orders = await db.select().from(printerOrder).where(eq(printerOrder.userId, id));
 
 	let piiSuccess = true;
 	let userData;

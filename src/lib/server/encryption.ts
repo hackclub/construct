@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import Cryptr from 'cryptr';
 
 const cryptr = new Cryptr(env.APP_SECRET_KEY);

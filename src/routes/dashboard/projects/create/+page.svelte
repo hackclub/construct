@@ -34,12 +34,12 @@
 					is printed by someone on our printer team and they add a make of it on Printables. To help
 					cover the filament cost, we will take a small cut of your payout, though we will be
 					subsidising some of the cost ourselves.
-					<strong
-						><span class="underline"
-							>For this reason we recommend you do fewer, longer projects.</span
-						>
-						Your project should be ~6-10h, or even longer if you want.</strong
-					>
+					<strong>
+						<span class="underline">
+							For this reason we recommend you do fewer, longer projects.
+						</span>
+						Your project should be ~6-10h, or even longer if you want.
+					</strong>
 				</li>
 			</ul>
 		</li>
@@ -67,23 +67,21 @@
 		<li>The number and quality of your devlogs</li>
 		<li>How polished your project is</li>
 	</ul>
-	<p class="my-1">
-		A higher market score:
-	</p>
+	<p class="my-1">A higher market score:</p>
 	<ul class="my-1 list-inside list-disc">
 		<li>Reduces the price of market items</li>
 		<li>Lets you unlock more items in the market</li>
 		<li>Gives you a cool profile badge!</li>
 		<li>Maybe lets you access a secret market 👀?</li>
 	</ul>
-	<a href="https://hackclub.enterprise.slack.com/docs/T0266FRGM/F09Q2DS061J" class="underline"
-		>Check the FAQ for more info!</a
-	>
+	<a href="https://hackclub.enterprise.slack.com/docs/T0266FRGM/F09Q2DS061J" class="underline">
+		Check the FAQ for more info!
+	</a>
 </div>
 
 <form
 	method="POST"
-	class="flex flex-col gap-3 mb-5"
+	class="mb-5 flex flex-col gap-3"
 	use:enhance={() => {
 		formPending = true;
 		return async ({ update }) => {

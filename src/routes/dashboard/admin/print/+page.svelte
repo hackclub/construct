@@ -33,11 +33,13 @@
 		<div class="mb-3 flex flex-row gap-2 rounded-lg border-3 border-primary-700 bg-primary-900 p-3">
 			<Info />
 			<p>
-				You've already marked {data.currentlyPrinting.length === 1 ? "a project" : "the following projects"} as currently printing:
+				You've already marked {data.currentlyPrinting.length === 1
+					? 'a project'
+					: 'the following projects'} as currently printing:
 				{#each data.currentlyPrinting as printing}
-					<a href={`print/${printing.id}`} class="text-primary-400 underline"
-						>{printing.name}</a
-					>&ThickSpace;
+					<a href={`print/${printing.id}`} class="text-primary-400 underline">
+						{printing.name}
+					</a>&ThickSpace;
 				{/each}
 			</p>
 		</div>
@@ -51,12 +53,19 @@
 			</div>
 			<div class="space-y-2">
 				{#each data.stuckPrinting as stuck}
-					{@const daysStuck = Math.floor((Date.now() - (stuck.updatedAt?.getTime() ?? 0)) / (1000 * 60 * 60 * 24))}
-					<div class="flex items-center justify-between rounded border-l-3 border-primary-500 bg-primary-900/50 p-2.5 text-sm">
+					{@const daysStuck = Math.floor(
+						(Date.now() - (stuck.updatedAt?.getTime() ?? 0)) / (1000 * 60 * 60 * 24)
+					)}
+					<div
+						class="flex items-center justify-between rounded border-l-3 border-primary-500 bg-primary-900/50 p-2.5 text-sm"
+					>
 						<div>
-							<a href={`/dashboard/admin/print/${stuck.id}`} class="underline hover:text-primary-300"
-								>{stuck.name}</a
+							<a
+								href={`/dashboard/admin/print/${stuck.id}`}
+								class="underline hover:text-primary-300"
 							>
+								{stuck.name}
+							</a>
 							<span class="text-primary-400">
 								- {stuck.printer?.name || 'Unknown printer'}
 							</span>
@@ -72,7 +81,9 @@
 		<div class="themed-box grow p-3">
 			<h2 class="mb-2 text-xl font-bold">Filter & Sort</h2>
 			<form method="GET">
-				<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+				<div
+					class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4"
+				>
 					<!-- Project status -->
 					<label class="flex flex-col gap-1">
 						<span class="font-medium">Status</span>
@@ -121,12 +132,7 @@
 								bind:value={userSearch}
 								class="themed-input-light border-b-0 py-1.5"
 							/>
-							<select
-								class="themed-input-light grow"
-								name="user"
-								value={data.fields.user}
-								multiple
-							>
+							<select class="themed-input-light grow" name="user" value={data.fields.user} multiple>
 								{#each filteredUsers as user}
 									<option value={user?.id} class="truncate">{user?.name}</option>
 								{/each}
@@ -148,9 +154,9 @@
 						</select>
 					</label>
 				</div>
-				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}
-					>Apply!</button
-				>
+				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}>
+					Apply!
+				</button>
 			</form>
 		</div>
 		<div class="themed-box grow p-3 lg:min-w-[30%]">
@@ -212,9 +218,9 @@
 						<span class="grow truncate">{project.project.name}</span>
 					</h1>
 					<p class="text-sm">
-						by <a class="relative z-2 underline" href={`/dashboard/users/${project.user?.id}`}
-							>{project.user?.name}</a
-						>
+						by <a class="relative z-2 underline" href={`/dashboard/users/${project.user?.id}`}>
+							{project.user?.name}
+						</a>
 					</p>
 					<p class="grow">{project.project.description}</p>
 					{#if project.project.url && project.project.url.length > 0}

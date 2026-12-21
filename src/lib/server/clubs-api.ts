@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 const BASE_URL = 'https://clubapi.hackclub.com';
 

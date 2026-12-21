@@ -87,12 +87,7 @@
 								bind:value={userSearch}
 								class="themed-input-light border-b-0 py-1.5"
 							/>
-							<select
-								class="themed-input-light grow"
-								name="user"
-								value={data.fields.user}
-								multiple
-							>
+							<select class="themed-input-light grow" name="user" value={data.fields.user} multiple>
 								{#each filteredUsers as user (user?.id)}
 									<option value={user?.id} class="truncate">{user?.name}</option>
 								{/each}
@@ -100,9 +95,9 @@
 						</div>
 					</label>
 				</div>
-				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}
-					>Apply!</button
-				>
+				<button type="submit" class="button md primary mt-3 w-full" disabled={formPending}>
+					Apply!
+				</button>
 			</form>
 		</div>
 	</div>
@@ -146,9 +141,9 @@
 						<span class="grow truncate">{order.marketItem?.name || 'Unknown item'}</span>
 					</h1>
 					<p class="text-sm">
-						by <a class="relative z-2 underline" href={`/dashboard/users/${order.user?.id}`}
-							>{order.user?.name}</a
-						>
+						by <a class="relative z-2 underline" href={`/dashboard/users/${order.user?.id}`}>
+							{order.user?.name}
+						</a>
 					</p>
 					<p class="mt-1 text-sm">
 						Bricks paid: {order.order.bricksPaid}

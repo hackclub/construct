@@ -9,9 +9,9 @@
 <OrpheusFlag />
 
 <div class="mt-24 flex flex-col items-center justify-center px-10">
-	<a href="/" class="mb-5 flex flex-row gap-1 underline transition-all hover:gap-3"
-		><ArrowLeft /> Back</a
-	>
+	<a href="/" class="mb-5 flex flex-row gap-1 underline transition-all hover:gap-3">
+		<ArrowLeft /> Back
+	</a>
 	<h1 class="mb-3 text-center text-3xl font-bold sm:text-4xl">Approved editors</h1>
 	<p class="mb-1 max-w-2xl">Here's the list of CAD software you can use:</p>
 	<ul class="list-inside list-disc">
@@ -46,7 +46,10 @@
 	<p class="mt-1">
 		Want to get something else added here? Ask in <a
 			href="https://hackclub.slack.com/archives/C09QSTUV88Y"
-			class="underline" target="_blank">#construct-help</a
-		>!
+			class="underline"
+			target="_blank"
+		>
+			#construct-help
+		</a>!
 	</p>
 </div>

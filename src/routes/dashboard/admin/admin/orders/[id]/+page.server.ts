@@ -6,7 +6,7 @@ import type { Actions } from './$types';
 import { sendSlackDM } from '$lib/server/slack.js';
 import { decrypt } from '$lib/server/encryption';
 import { getUserData } from '$lib/server/idvUserData';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 export async function load({ locals, params }) {
 	if (!locals.user) {

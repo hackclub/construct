@@ -64,24 +64,28 @@
 				<div>
 					<h2 class="text-lg font-bold">User</h2>
 					<p>
-						by <a class="underline" href={`/dashboard/users/${data.project.user?.id}`}
-							>{data.project.user?.name}</a
-						>
+						by <a class="underline" href={`/dashboard/users/${data.project.user?.id}`}>
+							{data.project.user?.name}
+						</a>
 					</p>
 					<p>
 						Slack ID: <a
 							class="underline"
 							href={`https://hackclub.slack.com/team/${data.project.user?.slackID}`}
-							target="_blank">{data.project.user?.slackID}</a
+							target="_blank"
 						>
+							{data.project.user?.slackID}
+						</a>
 					</p>
 					<p>Trust: {data.project.user?.trust}</p>
 					<p>
 						Hackatime trust: <a
 							class="underline"
 							href={`https://joe.fraud.hackclub.com/profile/${data.project.user?.slackID}`}
-							target="_blank">{data.project.user?.hackatimeTrust}</a
+							target="_blank"
 						>
+							{data.project.user?.hackatimeTrust}
+						</a>
 					</p>
 				</div>
 

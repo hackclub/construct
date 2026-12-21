@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 export async function getUserData(token: string) {
 	const userDataURL = new URL(`https://${env.IDV_DOMAIN}/api/v1/me`);

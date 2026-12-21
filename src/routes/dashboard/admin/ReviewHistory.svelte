@@ -10,9 +10,9 @@
 			<p class="text-sm"><span class="font-bold">Notes:</span> {review.notes}</p>
 			<p class="text-sm"><span class="font-bold">Feedback:</span> {review.feedback}</p>
 			<p class="text-xs">
-				reviewed by <a href={`../../users/${review.user.id}`} class="underline"
-					>{review.user.name}</a
-				>
+				reviewed by <a href={`../../users/${review.user.id}`} class="underline">
+					{review.user.name}
+				</a>
 			</p>
 		</div>
 	{/each}

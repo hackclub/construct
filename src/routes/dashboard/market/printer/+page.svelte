@@ -26,9 +26,9 @@
 	</div>
 
 	<p class="mb-2">
-		Market score: <span class="rounded-xl bg-primary-800 px-2"
-			>{Math.floor(data.user.shopScore)}</span
-		>
+		Market score: <span class="rounded-xl bg-primary-800 px-2">
+			{Math.floor(data.user.shopScore)}
+		</span>
 		<span class="opacity-50">(allows you to get stuff for cheaper!)</span>
 	</p>
 

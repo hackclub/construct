@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 export async function sendSlackDM(userId: string, message: string) {
 	const token = env.SLACK_BOT_TOKEN;
@@ -13,7 +13,7 @@ export async function sendSlackDM(userId: string, message: string) {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
-				'Authorization': `Bearer ${token}`
+				Authorization: `Bearer ${token}`
 			},
 			body: JSON.stringify({
 				channel: userId,

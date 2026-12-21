@@ -48,7 +48,7 @@ for (let i = 0; i < data.length; i++) {
 			`"${address.first_name ?? ''}","${address.last_name ?? ''}","${address.line_1 ?? ''}","${address.line_2 ?? ''}","${address.city ?? ''}","${address.state ?? ''}","${address.postal_code ?? ''}","${address.country ?? ''}","${primary_email ?? ''}",#${data[i][0]}`
 		);
 	} catch {
-		failed.push([data[i][0],data[i][1]]);
+		failed.push([data[i][0], data[i][1]]);
 	}
 }
 

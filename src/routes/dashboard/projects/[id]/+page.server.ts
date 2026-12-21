@@ -19,7 +19,7 @@ import {
 } from '$lib/defs';
 import { S3 } from '$lib/server/s3';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { getIdFromLapseUrl, getLapse, type Lapse } from '$lib/lapse';
 
 export async function load({ params, locals }) {
@@ -160,7 +160,13 @@ export const actions = {
 			if (lapseId) {
 				lapse = await getLapse(lapseId);
 
-				if (lapse?.ok) {
+				const [reused] = await db
+					.select({ id: devlog.id })
+					.from(devlog)
+					.where(and(eq(devlog.lapseId, lapseId), eq(devlog.deleted, false)))
+					.limit(1);
+
+				if (lapse?.ok && lapse.timelapse.ownerSlackId === locals.user.slackId && !reused) {
 					lapseUrlValid = true;
 				}
 			}

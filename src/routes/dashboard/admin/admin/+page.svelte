@@ -1,6 +1,16 @@
 <script lang="ts">
 	import Head from '$lib/components/Head.svelte';
-	import { Building2, ChartLine, Mail, Package2, PackageCheck, Printer, ScrollText, Store, Users } from '@lucide/svelte';
+	import {
+		Building2,
+		ChartLine,
+		Mail,
+		Package2,
+		PackageCheck,
+		Printer,
+		ScrollText,
+		Store,
+		Users
+	} from '@lucide/svelte';
 
 	let { data } = $props();
 </script>

@@ -44,13 +44,15 @@
 				class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 			>
 				<DataCard title="Slack ID">
-					<code
-						><a
+					<code>
+						<a
 							class="underline"
 							href={`https://hackclub.slack.com/team/${user.slackId}`}
-							target="_blank">{user.slackId}</a
-						></code
-					>
+							target="_blank"
+						>
+							{user.slackId}
+						</a>
+					</code>
 				</DataCard>
 				<DataCard title="Printer fulfilment">
 					{fulfilmentStatusLabels[user.printerFulfilment]}
@@ -89,7 +91,8 @@
 			{#if data.pii}
 				<div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
 					<DataCard title="Name">
-						{data.pii.address?.first_name} {data.pii.address?.last_name}
+						{data.pii.address?.first_name}
+						{data.pii.address?.last_name}
 					</DataCard>
 					<DataCard title="Email">
 						{data.pii.primary_email}
@@ -135,11 +138,7 @@
 					}}
 					class="flex flex-col gap-3"
 				>
-					<select
-						name="status"
-						class="themed-input"
-						value={user.printerFulfilment}
-					>
+					<select name="status" class="themed-input" value={user.printerFulfilment}>
 						{#each data.fulfilmentStatuses as status (status)}
 							<option value={status}>{fulfilmentStatusLabels[status]}</option>
 						{/each}

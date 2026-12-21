@@ -7,7 +7,7 @@ import { sendSlackDM } from '$lib/server/slack.js';
 import { isValidUrl } from '$lib/utils';
 import { MAX_UPLOAD_SIZE } from '../config';
 import { extname } from 'path';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 import { S3 } from '$lib/server/s3';
 import { sanitizeUrl } from '@braintree/sanitize-url';
@@ -116,6 +116,10 @@ export const actions = {
 		}
 
 		const printablesUrlObj = new URL(printablesUrlString.trim());
+
+		if (!['printables.com', 'www.printables.com'].includes(printablesUrlObj.hostname)) {
+			return error(400, { message: 'project link must be a printables.com model' });
+		}
 
 		const pathMatch = printablesUrlObj.pathname.match(/\/model\/(\d+)/);
 		const modelId = pathMatch ? pathMatch[1] : '';
@@ -282,7 +286,11 @@ export const actions = {
 			}
 		}
 
-		if (END_DATE <= new Date() && clubIdForShip === null && (queriedProject.status === 'building' || await lastIsClubsShip(id))) {
+		if (
+			END_DATE <= new Date() &&
+			clubIdForShip === null &&
+			(queriedProject.status === 'building' || (await lastIsClubsShip(id)))
+		) {
 			return error(400, { message: "can't submit individual project past end date" });
 		}
 

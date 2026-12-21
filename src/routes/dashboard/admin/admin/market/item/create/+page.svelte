@@ -37,8 +37,7 @@
 			name="description"
 			placeholder="Get a visit from the holy Orpheus herself"
 			required
-			class="themed-input w-full"
-		></textarea>
+			class="themed-input w-full"></textarea>
 	</label>
 
 	<label class="flex flex-col gap-1">

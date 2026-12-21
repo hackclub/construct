@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 import { redirect } from '@sveltejs/kit';
 
 export function load({ locals }) {
